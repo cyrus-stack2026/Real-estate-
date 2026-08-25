@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High-Tech Real Estate | 3D Parallax</title>
+    
+    <!-- Google Fonts para sa High-Tech at Eleganteng look -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Swiper.js CSS para sa maangas na slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --primary: #00f0ff; /* High-tech Cyan */
+            --dark: #0a0b10;
+            --glass: rgba(10, 11, 16, 0.6);
+            --border: rgba(0, 240, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* --- GLASSMORPHISM HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 8px var(--primary);
+        }
+
+        /* --- 3D PARALLAX HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: -5%;
+            left: -5%;
+            width: 110%;
+            height: 110%;
+            background: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2000&auto=format&fit=crop') center/cover;
+            filter: brightness(0.3);
+            z-index: 1;
+            transition: transform 0.1s ease-out;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            transform-style: preserve-3d;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            transform: translateZ(50px);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            transform: translateZ(30px);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary);
+            text-decoration: none;
+            border: 1px solid var(--primary);
+            background: rgba(0, 240, 255, 0.1);
+            backdrop-filter: blur(5px);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            transform: translateZ(40px);
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        /* --- 3D SLIDER SECTION (INTERIOR DESIGN) --- */
+        .showcase {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--dark) 0%, #11141d 100%);
+            overflow: hidden;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+
+        /* Swiper Container Settings */
+        .swiper {
+            width: 100%;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 400px;
+            height: 500px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        .slide-info {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+
+        .slide-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .slide-info p {
+            color: var(--primary);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo">NEXUS ESTATE</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Interiors</a>
+            <a href="#">Properties</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Parallax Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Future of Living</h1>
+            <p>Experience high-tech architectural masterpieces.</p>
+            <a href="#showcase" class="btn">Explore Now</a>
+        </div>
+    </section>
+
+    <!-- 3D Interior Design Showcase -->
+    <section class="showcase" id="showcase">
+        <h2 class="section-title">PREMIUM INTERIORS</h2>
+        
+        <!-- Swiper -->
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=800&auto=format&fit=crop');">
+                    <div class="slide-info">
+                        <h3>Cyber Kitchen</h3>
+                        <p>Smart Home Integrated</p>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1600566753086-00f18efc2291?q=80&w=800&auto=format&fit=crop');">
+                    <div class="slide-info">
+                        <h3>Lounge Area</h3>
+                        <p>Minimalist Luxury</p>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop');">
+                    <div class="slide-info">
+                        <h3>Modern Villa</h3>
+                        <p>Seamless Glass Design</p>
+                    </div>
+                </div>
+                <!-- Slide 4 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop');">
+                    <div class="slide-info">
+                        <h3>Master Suite</h3>
+                        <p>Automated Ambient Lighting</p>
+                    </div>
+                </div>
+                <!-- Slide 5 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1600210491369-02641dd13a44?q=80&w=800&auto=format&fit=crop');">
+                    <div class="slide-info">
+                        <h3>Zen Bathroom</h3>
+                        <p>Temperature Controlled</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Pagination (Optional dots at the bottom) -->
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Swiper JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <!-- Custom JS para sa Parallax at Swiper Init -->
+    <script>
+        // --- 1. Mouse Move Parallax Effect ---
+        const hero = document.getElementById('hero');
+        const heroBg = document.getElementById('hero-bg');
+
+        hero.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 40;
+            const y = (window.innerHeight / 2 - e.pageY) / 40;
+            
+            // Gumagalaw ang background kabaligtaran ng mouse para 3D feel
+            heroBg.style.transform = `translateX(${x}px) translateY(${y}px) scale(1.05)`;
+        });
+
+        hero.addEventListener('mouseleave', () => {
+            // Babalik sa gitna kapag umalis ang cursor
+            heroBg.style.transform = `translateX(0px) translateY(0px) scale(1)`;
+        });
+
+        // --- 2. Swiper.js 3D Coverflow Initialization ---
+        var swiper = new Swiper(".mySwiper", {
+            effect: "coverflow",
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: "auto",
+            loop: true,
+            coverflowEffect: {
+                rotate: 30, // Angle ng pag-ikot
+                stretch: 0,
+                depth: 250, // Lalim ng 3D
+                modifier: 1,
+                slideShadows: true, // Maangas na anino sa gilid
+            },
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            }
+        });
+    </script>
+</body>
+</html>
